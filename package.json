@@ -1,0 +1,18 @@
+{
+    "name": "jarvis-ai",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Jarvis AI chat app with a server-side Gemini API key",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node --watch server.js"
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "dependencies": {
+        "dotenv": "^16.4.7",
+        "express": "^4.21.2"
+    }
+}

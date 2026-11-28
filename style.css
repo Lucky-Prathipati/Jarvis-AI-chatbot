@@ -1,0 +1,878 @@
+/* ============================================================
+   Jarvis AI — Professional Frosted Glass Workspace
+   Developed by Lucky
+   High-End Glassmorphism & Desktop Workspace Architecture
+   ============================================================ */
+
+:root {
+  /* Layout Dimensions */
+  --sidebar-width: 270px;
+  --max-content-width: 840px;
+  
+  /* Fonts */
+  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  
+  /* Frosted Glass Light Palette (Default) */
+  --bg-app: #f8fafc;
+  --glass-surface: rgba(255, 255, 255, 0.72);
+  --glass-sidebar: rgba(255, 255, 255, 0.68);
+  --glass-card: rgba(255, 255, 255, 0.6);
+  --glass-card-hover: rgba(255, 255, 255, 0.9);
+  
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-border-subtle: rgba(226, 232, 240, 0.7);
+  --glass-shadow: 0 8px 32px rgba(148, 163, 184, 0.12);
+  --glass-shadow-lg: 0 12px 36px rgba(148, 163, 184, 0.18);
+  --glass-blur: blur(24px) saturate(180%);
+  
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  
+  --brand-primary: #2563eb;
+  --brand-primary-hover: #1d4ed8;
+  --brand-gradient: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  --brand-glow: 0 4px 16px rgba(37, 99, 235, 0.25);
+  
+  --user-bubble-bg: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  --user-bubble-text: #ffffff;
+  --user-bubble-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+  
+  --bot-bubble-bg: rgba(255, 255, 255, 0.8);
+  --bot-bubble-border: rgba(255, 255, 255, 0.9);
+  --bot-bubble-text: #0f172a;
+  --bot-bubble-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  
+  --input-bg: rgba(255, 255, 255, 0.85);
+  --input-border: rgba(226, 232, 240, 0.9);
+}
+
+[data-bs-theme="dark"] {
+  --bg-app: #0b0f19;
+  --glass-surface: rgba(15, 23, 42, 0.78);
+  --glass-sidebar: rgba(15, 23, 42, 0.82);
+  --glass-card: rgba(30, 41, 59, 0.65);
+  --glass-card-hover: rgba(30, 41, 59, 0.9);
+  
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-subtle: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --glass-shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.45);
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  
+  --bot-bubble-bg: rgba(30, 41, 59, 0.78);
+  --bot-bubble-border: rgba(255, 255, 255, 0.1);
+  --bot-bubble-text: #f8fafc;
+  --bot-bubble-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  
+  --input-bg: rgba(30, 41, 59, 0.85);
+  --input-border: rgba(255, 255, 255, 0.12);
+}
+
+/* ============================================================
+   Base Setup & Frosted Glass Ambient Mesh Background
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body.glass-app-layout {
+  font-family: var(--font-family);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle Ambient Mesh */
+.glass-mesh-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.mesh-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.25;
+  will-change: transform;
+}
+
+.orb-1 {
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, #60a5fa 0%, #3b82f6 70%, transparent 100%);
+  top: -120px;
+  left: 10%;
+  animation: meshFloat1 24s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, #a855f7 0%, #818cf8 70%, transparent 100%);
+  bottom: -80px;
+  right: 5%;
+  animation: meshFloat2 28s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, #38bdf8 0%, #34d399 70%, transparent 100%);
+  top: 40%;
+  left: 35%;
+  animation: meshFloat3 22s ease-in-out infinite alternate;
+}
+
+@keyframes meshFloat1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(100px, 80px) scale(1.1); }
+}
+
+@keyframes meshFloat2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-90px, -70px) scale(1.15); }
+}
+
+@keyframes meshFloat3 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-60px, 80px) scale(0.9); }
+}
+
+.mesh-overlay {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(50px) saturate(150%);
+  -webkit-backdrop-filter: blur(50px) saturate(150%);
+}
+
+.max-w-md { max-width: 480px; }
+.max-w-2xl { max-width: 680px; }
+.max-w-4xl { max-width: var(--max-content-width); }
+
+/* ============================================================
+   Left Frosted Glass Sidebar
+   ============================================================ */
+
+.glass-sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  background: var(--glass-sidebar);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-right: 1px solid var(--glass-border-subtle);
+  position: relative;
+  z-index: 100;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), margin-left 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.02);
+}
+
+.glass-sidebar.collapsed {
+  margin-left: calc(-1 * var(--sidebar-width));
+}
+
+.brand-glass-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand-gradient);
+  color: #ffffff;
+  font-size: 1.15rem;
+  box-shadow: var(--brand-glow);
+}
+
+.brand-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  letter-spacing: -0.3px;
+}
+
+.developer-tag {
+  font-size: 0.7rem;
+  color: var(--brand-primary);
+  font-weight: 600;
+  background: rgba(37, 99, 235, 0.1);
+  padding: 1px 7px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.btn-glass-primary {
+  background: var(--brand-gradient);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: var(--brand-glow);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-glass-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+  color: #ffffff;
+}
+
+.sidebar-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.btn-sidebar-nav {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.btn-sidebar-nav:hover {
+  background: var(--glass-card);
+  color: var(--text-primary);
+  border-color: var(--glass-border-subtle);
+}
+
+.btn-sidebar-nav.active {
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--brand-primary);
+  border-color: rgba(37, 99, 235, 0.2);
+  font-weight: 600;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.history-item:hover {
+  background: var(--glass-card);
+  color: var(--text-primary);
+}
+
+.history-item.active {
+  background: var(--glass-card-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border-subtle);
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.user-profile-badge {
+  padding: 0.35rem 0.5rem;
+  border-radius: 10px;
+  transition: background 0.15s ease;
+}
+
+.user-profile-badge:hover {
+  background: var(--glass-card);
+}
+
+.user-avatar-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.user-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.user-status {
+  font-size: 0.7rem;
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+  z-index: 90;
+}
+
+@media (max-width: 991.98px) {
+  .glass-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+    margin-left: 0 !important;
+  }
+  
+  .glass-sidebar.show {
+    transform: translateX(0);
+  }
+  
+  .sidebar-backdrop.show {
+    display: block;
+  }
+}
+
+/* ============================================================
+   Main Glass Content Stage & Topbar
+   ============================================================ */
+
+.main-content-stage {
+  position: relative;
+  z-index: 10;
+  background: transparent;
+}
+
+.glass-topbar {
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-border-subtle) !important;
+  min-height: 54px;
+  z-index: 40;
+}
+
+.btn-glass-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border-subtle);
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: all 0.15s ease;
+}
+
+[data-bs-theme="dark"] .btn-glass-icon {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-glass-icon:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-primary);
+  border-color: var(--brand-primary);
+}
+
+.topbar-breadcrumb {
+  font-size: 0.88rem;
+}
+
+.glass-model-pill {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+[data-bs-theme="dark"] .glass-model-pill {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.glass-model-pill:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--brand-primary);
+}
+
+.pulse-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+  display: inline-block;
+  box-shadow: 0 0 6px #10b981;
+}
+
+.glass-dropdown {
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+}
+
+.btn-glass-action {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--glass-border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  backdrop-filter: blur(8px);
+  transition: all 0.15s ease;
+}
+
+.btn-glass-action:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--brand-primary);
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   Welcome Hero & Frosted Glass Suggestion Cards
+   ============================================================ */
+
+.welcome-container {
+  width: 100%;
+}
+
+.welcome-glass-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--brand-gradient);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: var(--brand-glow);
+}
+
+.welcome-title {
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  letter-spacing: -0.5px;
+}
+
+.welcome-subtitle {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.glass-card-item {
+  background: var(--glass-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  color: var(--text-primary);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.glass-card-item:hover {
+  transform: translateY(-3px) scale(1.01);
+  background: var(--glass-card-hover);
+  border-color: rgba(37, 99, 235, 0.4);
+  box-shadow: var(--glass-shadow-lg), 0 0 16px rgba(37, 99, 235, 0.12);
+}
+
+.card-icon-pill {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.card-heading {
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  margin-bottom: 2px;
+}
+
+.card-description {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   Chat Messages & Glass Bubbles
+   ============================================================ */
+
+.chat-viewport {
+  scroll-behavior: smooth;
+}
+
+.chat-viewport::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-viewport::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-viewport::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+}
+.chat-viewport::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+.chat-thread {
+  width: 100%;
+}
+
+.message-row {
+  display: flex;
+  margin-bottom: 1.6rem;
+  width: 100%;
+  animation: messageSlideIn 0.2s ease-out;
+}
+
+@keyframes messageSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-row.user-row {
+  justify-content: flex-end;
+}
+
+.message-row.bot-row {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  padding: 0.9rem 1.25rem;
+  border-radius: 18px;
+  max-width: 82%;
+  word-wrap: break-word;
+  line-height: 1.62;
+  font-size: 0.95rem;
+}
+
+.user-row .message-bubble {
+  background: var(--user-bubble-bg);
+  color: var(--user-bubble-text);
+  border-bottom-right-radius: 4px;
+  box-shadow: var(--user-bubble-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bot-row .message-bubble {
+  background: var(--bot-bubble-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--bot-bubble-border);
+  color: var(--bot-bubble-text);
+  border-bottom-left-radius: 4px;
+  box-shadow: var(--bot-bubble-shadow);
+}
+
+.message-meta {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+  padding: 0 4px;
+}
+
+/* Markdown styling inside bubble */
+.message-bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.message-bubble h1, .message-bubble h2, .message-bubble h3 {
+  font-family: var(--font-heading);
+  margin-top: 0.95rem;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+}
+
+.message-bubble blockquote {
+  border-left: 3px solid var(--brand-primary);
+  padding-left: 0.75rem;
+  margin: 0.75rem 0;
+  color: var(--text-muted);
+  background: rgba(37, 99, 235, 0.04);
+  border-radius: 0 6px 6px 0;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+.message-bubble code:not(pre code) {
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--brand-primary);
+  padding: 0.15rem 0.35rem;
+  border-radius: 5px;
+  font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+/* Code Blocks */
+.code-block-wrapper {
+  margin: 0.9rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: #f8fafc;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+[data-bs-theme="dark"] .code-block-wrapper {
+  background: #0f172a;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #e2e8f0;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.74rem;
+  color: #475569;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+[data-bs-theme="dark"] .code-header {
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+.copy-code-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: inherit;
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.15s ease;
+}
+
+.copy-code-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.code-block-wrapper pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  font-size: 0.88rem;
+}
+
+/* ============================================================
+   Typing Indicator
+   ============================================================ */
+
+.glass-typing-capsule {
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  padding: 0.35rem 0.85rem;
+  box-shadow: var(--glass-shadow);
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--brand-primary);
+  display: inline-block;
+  margin: 0 1px;
+  animation: typingBounce 1.4s infinite ease-in-out both;
+}
+
+.typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+.typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: scale(0.3); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+.typing-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* ============================================================
+   Floating Glass Input Dock
+   ============================================================ */
+
+.glass-input-dock {
+  background: transparent;
+  z-index: 40;
+}
+
+.glass-input-capsule {
+  background: var(--input-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--input-border);
+  border-radius: 20px;
+  padding: 0.65rem 0.75rem 0.65rem 1.15rem;
+  box-shadow: var(--glass-shadow-lg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-input-capsule:focus-within {
+  border-color: rgba(37, 99, 235, 0.6);
+  box-shadow: var(--glass-shadow-lg), 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.glass-textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  resize: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  outline: none;
+  min-height: 24px;
+  max-height: 140px;
+  padding: 2px 0;
+}
+
+.glass-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.glass-send-btn {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+  color: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--brand-glow);
+}
+
+.glass-send-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+.glass-send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.meta-note {
+  font-size: 0.74rem;
+}
+
+/* ============================================================
+   Glass Modal & Alerts
+   ============================================================ */
+
+.glass-modal {
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+.modal-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.glass-form-input {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid var(--glass-border-subtle) !important;
+}
+
+[data-bs-theme="dark"] .glass-form-input {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.glass-form-btn {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--glass-border-subtle);
+  color: var(--text-muted);
+}
+
+.glass-alert {
+  background: rgba(254, 240, 138, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(234, 179, 8, 0.4);
+  border-radius: 14px;
+  color: #854d0e;
+}
+
+.glass-toast {
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   Responsive Refinements
+   ============================================================ */
+
+@media (max-width: 576px) {
+  .welcome-title {
+    font-size: 1.5rem;
+  }
+  
+  .message-bubble {
+    max-width: 90%;
+    padding: 0.75rem 1rem;
+    font-size: 0.92rem;
+  }
+
+  .glass-input-capsule {
+    border-radius: 16px;
+    padding: 0.5rem 0.65rem 0.5rem 0.95rem;
+  }
+}
