@@ -1,8 +1,9 @@
 
 /**
  * Jarvis AI Backend
- * Requires Node.js 18+
- * Gemini API key is stored securely in .env
+ * Node.js 18+
+ * Local development + Vercel deployment
+ * Gemini API key is stored securely in environment variables.
  */
 
 require('dotenv').config();
@@ -16,15 +17,29 @@ const PORT = process.env.PORT || 3000;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const DEFAULT_MODEL = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
 
+const PUBLIC_DIR = path.join(__dirname, 'public');
+
+// Middleware
 app.use(express.json({ limit: '1mb' }));
 
-// Serve frontend files
-app.use(express.static(__dirname));
+// Serve frontend files locally.
+// On Vercel, files inside public/ are served by Vercel's CDN.
+if (!process.env.VERCEL) {
+    app.use(express.static(PUBLIC_DIR));
+}
 
-// Check server and API key configuration
+// Homepage fallback
+app.get('/', (req, res) => {
+    res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+});
+
+// Health check
 app.get('/api/status', (req, res) => {
     res.json({
-        configured: Boolean(GEMINI_API_KEY)
+        success: true,
+        configured: Boolean(GEMINI_API_KEY),
+        model: DEFAULT_MODEL,
+        message: 'Jarvis AI backend is running.'
     });
 });
 
@@ -33,7 +48,7 @@ app.post('/api/chat', async (req, res) => {
     try {
         if (!GEMINI_API_KEY) {
             return res.status(503).json({
-                error: 'Gemini API key is missing. Please configure it in your .env file.'
+                error: 'Gemini API key is missing. Configure GEMINI_API_KEY in your environment variables.'
             });
         }
 
@@ -88,14 +103,18 @@ app.post('/api/chat', async (req, res) => {
         const data = await googleResponse.json();
 
         if (!googleResponse.ok) {
-            console.error('Gemini API error:', data?.error?.message);
+            console.error(
+                'Gemini API error:',
+                googleResponse.status,
+                data?.error?.message
+            );
 
             if (
                 googleResponse.status === 401 ||
                 googleResponse.status === 403
             ) {
                 return res.status(502).json({
-                    error: 'Gemini rejected the API key. Check your .env file.'
+                    error: 'Gemini rejected the API key. Check your Vercel environment variable.'
                 });
             }
 
@@ -124,6 +143,8 @@ app.post('/api/chat', async (req, res) => {
             .join('\n');
 
         if (!reply) {
+            console.error('Gemini returned no text:', JSON.stringify(data));
+
             return res.status(502).json({
                 error: 'Gemini returned an empty response. Please try again.'
             });
@@ -132,21 +153,47 @@ app.post('/api/chat', async (req, res) => {
         return res.json({ reply });
 
     } catch (error) {
-        console.error('Chat endpoint error:', error.message);
+        console.error('Chat endpoint error:', error);
 
         return res.status(500).json({
-            error: 'Unexpected server error. Check the server terminal.'
+            error: 'Unexpected server error. Please try again.'
         });
     }
 });
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`Jarvis AI running at http://localhost:${PORT}`);
-
-    if (!GEMINI_API_KEY) {
-        console.warn('WARNING: GEMINI_API_KEY is missing in .env');
-    } else {
-        console.log('Gemini API key loaded successfully.');
-    }
+// Unknown API routes
+app.use('/api', (req, res) => {
+    res.status(404).json({
+        error: 'API endpoint not found.'
+    });
 });
+
+// General error handler
+app.use((err, req, res, next) => {
+    console.error('Server error:', err);
+
+    if (res.headersSent) {
+        return next(err);
+    }
+
+    res.status(500).json({
+        error: 'Internal server error.'
+    });
+});
+
+// Local development only.
+// Vercel imports the exported Express app.
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`Jarvis AI running at http://localhost:${PORT}`);
+
+        if (!GEMINI_API_KEY) {
+            console.warn('WARNING: GEMINI_API_KEY is missing in .env');
+        } else {
+            console.log('Gemini API key loaded successfully.');
+        }
+    });
+}
+
+// Export Express app for Vercel
+module.exports = app;

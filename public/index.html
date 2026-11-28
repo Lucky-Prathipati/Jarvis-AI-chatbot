@@ -9,16 +9,20 @@
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <!-- Highlight.js for Code Highlighting -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="highlightTheme">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+    id="highlightTheme">
   <!-- Custom Professional Glassy CSS -->
   <link rel="stylesheet" href="style.css">
+  <script src="./app.js"></script>
 </head>
 
 <body class="glass-app-layout">
@@ -33,7 +37,7 @@
 
   <!-- Left Frosted Glass Sidebar (Collapsible) -->
   <aside class="glass-sidebar d-flex flex-column" id="sidebar">
-    
+
     <!-- Sidebar Header -->
     <div class="sidebar-header p-3 d-flex align-items-center justify-content-between">
       <div class="d-flex align-items-center gap-2 brand-container">
@@ -52,7 +56,8 @@
 
     <!-- New Chat Action -->
     <div class="px-3 mb-3">
-      <button class="btn btn-glass-primary w-100 d-flex align-items-center justify-content-center gap-2 py-2" id="newChatBtn">
+      <button class="btn btn-glass-primary w-100 d-flex align-items-center justify-content-center gap-2 py-2"
+        id="newChatBtn">
         <i class="bi bi-plus-lg"></i>
         <span>New Conversation</span>
       </button>
@@ -88,14 +93,16 @@
     <!-- Sidebar Footer -->
     <div class="sidebar-footer p-3 border-top">
       <div class="d-flex align-items-center justify-content-between">
-        <div class="user-profile-badge d-flex align-items-center gap-2" role="button" data-bs-toggle="modal" data-bs-target="#settingsModal">
+        <div class="user-profile-badge d-flex align-items-center gap-2" role="button" data-bs-toggle="modal"
+          data-bs-target="#settingsModal">
           <div class="user-avatar-sm">L</div>
           <div class="user-meta">
             <div class="user-name">Lucky</div>
             <div class="user-status text-muted">Developer</div>
           </div>
         </div>
-        <button class="btn btn-glass-icon" id="sidebarSettingsBtn" data-bs-toggle="modal" data-bs-target="#settingsModal" title="Settings">
+        <button class="btn btn-glass-icon" id="sidebarSettingsBtn" data-bs-toggle="modal"
+          data-bs-target="#settingsModal" title="Settings">
           <i class="bi bi-gear"></i>
         </button>
       </div>
@@ -111,13 +118,13 @@
 
     <!-- Top Frosted Glass App Bar -->
     <header class="glass-topbar px-3 py-2 px-md-4 d-flex align-items-center justify-content-between border-bottom">
-      
+
       <!-- Left: Sidebar Toggle & Breadcrumb -->
       <div class="d-flex align-items-center gap-2">
         <button class="btn btn-glass-icon" id="sidebarToggleBtn" title="Toggle Sidebar">
           <i class="bi bi-layout-sidebar"></i>
         </button>
-        
+
         <div class="topbar-breadcrumb d-none d-sm-flex align-items-center gap-2">
           <span class="fw-semibold">Jarvis AI</span>
           <span class="text-muted">/</span>
@@ -126,27 +133,28 @@
 
         <!-- Quick Model Selector Dropdown -->
         <div class="dropdown ms-2">
-          <button class="glass-model-pill dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="topbarModelDropdown">
+          <button class="glass-model-pill dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+            id="topbarModelDropdown">
             <span class="pulse-status-dot"></span>
             <span id="activeModelBadge">gemini-3.1-flash-lite</span>
           </button>
           <ul class="dropdown-menu glass-dropdown shadow-lg border p-2" id="modelDropdownMenu">
             <li><button class="dropdown-item active rounded-3 py-2" data-model="gemini-3.1-flash-lite">
-              <div class="fw-semibold">Gemini 3.1 Flash Lite</div>
-              <small class="text-muted">Ultra-fast & stable (Recommended)</small>
-            </button></li>
+                <div class="fw-semibold">Gemini 3.1 Flash Lite</div>
+                <small class="text-muted">Ultra-fast & stable (Recommended)</small>
+              </button></li>
             <li><button class="dropdown-item rounded-3 py-2" data-model="gemini-3.5-flash-lite">
-              <div class="fw-semibold">Gemini 3.5 Flash Lite</div>
-              <small class="text-muted">High context understanding</small>
-            </button></li>
+                <div class="fw-semibold">Gemini 3.5 Flash Lite</div>
+                <small class="text-muted">High context understanding</small>
+              </button></li>
             <li><button class="dropdown-item rounded-3 py-2" data-model="gemini-3.8-flash">
-              <div class="fw-semibold">Gemini 3.8 Flash</div>
-              <small class="text-muted">Complex coding & reasoning</small>
-            </button></li>
+                <div class="fw-semibold">Gemini 3.8 Flash</div>
+                <small class="text-muted">Complex coding & reasoning</small>
+              </button></li>
             <li><button class="dropdown-item rounded-3 py-2" data-model="gemini-flash-latest">
-              <div class="fw-semibold">Gemini Flash Latest</div>
-              <small class="text-muted">Rolling release</small>
-            </button></li>
+                <div class="fw-semibold">Gemini Flash Latest</div>
+                <small class="text-muted">Rolling release</small>
+              </button></li>
           </ul>
         </div>
       </div>
@@ -174,7 +182,7 @@
 
     <!-- Main Chat Scrollable Viewport -->
     <main class="chat-viewport flex-grow-1 overflow-y-auto" id="chatViewport">
-      
+
       <!-- API Key Notice Alert -->
       <div id="apiKeyBanner" class="alert glass-alert mx-auto mt-3 d-none max-w-4xl w-100" role="alert">
         <div class="d-flex align-items-center justify-content-between gap-3">
@@ -182,10 +190,12 @@
             <i class="bi bi-key-fill text-warning fs-5"></i>
             <div>
               <strong>Gemini API Key Required:</strong> Setup your API key in
-              <a href="#" class="alert-link" data-bs-toggle="modal" data-bs-target="#settingsModal">Preferences</a> to start chatting with Jarvis.
+              <a href="#" class="alert-link" data-bs-toggle="modal" data-bs-target="#settingsModal">Preferences</a> to
+              start chatting with Jarvis.
             </div>
           </div>
-          <button class="btn btn-sm btn-primary rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#settingsModal">Configure</button>
+          <button class="btn btn-sm btn-primary rounded-pill px-3 shadow-sm" data-bs-toggle="modal"
+            data-bs-target="#settingsModal">Configure</button>
         </div>
       </div>
 
@@ -202,7 +212,8 @@
         <!-- Frosted Glass Suggestion Cards Grid -->
         <div class="row g-3 justify-content-center max-w-2xl mx-auto" id="suggestionCards">
           <div class="col-12 col-sm-6">
-            <button class="glass-card-item w-100 text-start p-3 h-100" data-prompt="Analyze the trade-offs between monolithic architecture and microservices for a fast-growing startup.">
+            <button class="glass-card-item w-100 text-start p-3 h-100"
+              data-prompt="Analyze the trade-offs between monolithic architecture and microservices for a fast-growing startup.">
               <div class="card-icon-pill bg-primary-subtle text-primary mb-2">
                 <i class="bi bi-diagram-3-fill"></i>
               </div>
@@ -211,7 +222,8 @@
             </button>
           </div>
           <div class="col-12 col-sm-6">
-            <button class="glass-card-item w-100 text-start p-3 h-100" data-prompt="Write an efficient JavaScript utility function with debounce and throttle implementation with TypeScript types.">
+            <button class="glass-card-item w-100 text-start p-3 h-100"
+              data-prompt="Write an efficient JavaScript utility function with debounce and throttle implementation with TypeScript types.">
               <div class="card-icon-pill bg-success-subtle text-success mb-2">
                 <i class="bi bi-code-slash"></i>
               </div>
@@ -220,7 +232,8 @@
             </button>
           </div>
           <div class="col-12 col-sm-6">
-            <button class="glass-card-item w-100 text-start p-3 h-100" data-prompt="Draft a polite and professional follow-up email after an executive job interview.">
+            <button class="glass-card-item w-100 text-start p-3 h-100"
+              data-prompt="Draft a polite and professional follow-up email after an executive job interview.">
               <div class="card-icon-pill bg-info-subtle text-info mb-2">
                 <i class="bi bi-envelope-fill"></i>
               </div>
@@ -229,7 +242,8 @@
             </button>
           </div>
           <div class="col-12 col-sm-6">
-            <button class="glass-card-item w-100 text-start p-3 h-100" data-prompt="Explain how transformer neural network attention mechanisms work with a clear visual analogy.">
+            <button class="glass-card-item w-100 text-start p-3 h-100"
+              data-prompt="Explain how transformer neural network attention mechanisms work with a clear visual analogy.">
               <div class="card-icon-pill bg-warning-subtle text-warning mb-2">
                 <i class="bi bi-lightbulb-fill"></i>
               </div>
@@ -261,7 +275,8 @@
         <div class="glass-input-capsule shadow-lg">
           <form id="chatForm" class="d-flex align-items-end gap-2">
             <div class="position-relative flex-grow-1">
-              <textarea id="userInput" class="glass-textarea" placeholder="Message Jarvis AI... (Shift + Enter for new line)" rows="1" required></textarea>
+              <textarea id="userInput" class="glass-textarea"
+                placeholder="Message Jarvis AI... (Shift + Enter for new line)" rows="1" required></textarea>
             </div>
             <button type="submit" id="sendBtn" class="glass-send-btn" title="Send message">
               <i class="bi bi-arrow-up"></i>
@@ -298,16 +313,19 @@
           <form id="settingsForm">
             <!-- API Key -->
             <div class="mb-3">
-              <label for="apiKeyInput" class="form-label fw-semibold small text-uppercase">Gemini API Key <span class="text-danger">*</span></label>
+              <label for="apiKeyInput" class="form-label fw-semibold small text-uppercase">Gemini API Key <span
+                  class="text-danger">*</span></label>
               <div class="input-group">
-                <input type="password" class="form-control glass-form-input rounded-start-3" id="apiKeyInput" placeholder="AIzaSy..." autocomplete="off">
+                <input type="password" class="form-control glass-form-input rounded-start-3" id="apiKeyInput"
+                  placeholder="AIzaSy..." autocomplete="off">
                 <button class="btn glass-form-btn rounded-end-3" type="button" id="toggleApiKeyVisibility">
                   <i class="bi bi-eye" id="eyeIcon"></i>
                 </button>
               </div>
               <div class="form-text small mt-1">
                 Saved securely on this browser.
-                <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-primary ms-1">
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer"
+                  class="text-decoration-none text-primary ms-1">
                   Get key from Google AI Studio <i class="bi bi-box-arrow-up-right"></i>
                 </a>
               </div>
@@ -317,7 +335,8 @@
             <div class="mb-3">
               <label for="modelSelect" class="form-label fw-semibold small text-uppercase">Active Model</label>
               <select class="form-select glass-form-input rounded-3" id="modelSelect">
-                <option value="gemini-3.1-flash-lite" selected>gemini-3.1-flash-lite (Fast & Stable - Recommended)</option>
+                <option value="gemini-3.1-flash-lite" selected>gemini-3.1-flash-lite (Fast & Stable - Recommended)
+                </option>
                 <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Next-gen fast)</option>
                 <option value="gemini-3.8-flash">gemini-3.8-flash (High intelligence & reasoning)</option>
                 <option value="gemini-flash-latest">gemini-flash-latest (Latest Flash)</option>
@@ -326,14 +345,17 @@
 
             <!-- System Prompt / Persona -->
             <div class="mb-3">
-              <label for="systemInstructionInput" class="form-label fw-semibold small text-uppercase">System Persona</label>
-              <textarea class="form-control glass-form-input rounded-3" id="systemInstructionInput" rows="3" placeholder="You are Jarvis AI, an intelligent, precise, and sophisticated personal AI assistant developed by Lucky. Provide concise, professional, and accurate answers."></textarea>
+              <label for="systemInstructionInput" class="form-label fw-semibold small text-uppercase">System
+                Persona</label>
+              <textarea class="form-control glass-form-input rounded-3" id="systemInstructionInput" rows="3"
+                placeholder="You are Jarvis AI, an intelligent, precise, and sophisticated personal AI assistant developed by Lucky. Provide concise, professional, and accurate answers."></textarea>
             </div>
 
             <!-- Temperature Slider -->
             <div class="mb-2">
               <div class="d-flex justify-content-between mb-1">
-                <label for="tempRange" class="form-label fw-semibold small text-uppercase">Temperature (Creativity)</label>
+                <label for="tempRange" class="form-label fw-semibold small text-uppercase">Temperature
+                  (Creativity)</label>
                 <span class="badge bg-primary rounded-pill" id="tempVal">0.7</span>
               </div>
               <input type="range" class="form-range glass-range" min="0" max="1" step="0.1" value="0.7" id="tempRange">
@@ -345,9 +367,11 @@
           </form>
         </div>
         <div class="modal-footer border-top bg-light-subtle rounded-bottom-4">
-          <button type="button" class="btn btn-outline-danger btn-sm rounded-pill me-auto" id="resetApiKeyBtn">Remove Key</button>
+          <button type="button" class="btn btn-outline-danger btn-sm rounded-pill me-auto" id="resetApiKeyBtn">Remove
+            Key</button>
           <button type="button" class="btn btn-secondary btn-sm rounded-pill" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 shadow-sm" id="saveSettingsBtn">Save Preferences</button>
+          <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 shadow-sm" id="saveSettingsBtn">Save
+            Preferences</button>
         </div>
       </div>
     </div>
@@ -355,7 +379,8 @@
 
   <!-- Toast Notification Container -->
   <div class="toast-container position-fixed bottom-0 end-0 p-3 z-3">
-    <div id="appToast" class="toast glass-toast align-items-center border-0 shadow-lg rounded-3" role="alert" aria-live="assertive" aria-atomic="true">
+    <div id="appToast" class="toast glass-toast align-items-center border-0 shadow-lg rounded-3" role="alert"
+      aria-live="assertive" aria-atomic="true">
       <div class="d-flex">
         <div class="toast-body" id="toastMessage">Settings saved.</div>
         <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
